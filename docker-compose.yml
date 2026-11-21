@@ -28,8 +28,10 @@ services:
     pull_policy: if_not_present
     container_name: tei-embeddings
     shm_size: 256m
-    mem_limit: 700m
-    mem_reservation: 500m
+    # 700m was too low: model file (364 MB) + runtime + batch spikes hit the
+    # cgroup limit and the kernel OOM-killed TEI every day (18–21.11.2026).
+    mem_limit: 1500m
+    mem_reservation: 700m
     ports:
       - "8080:80"
     networks:
@@ -50,6 +52,7 @@ services:
       --max-batch-tokens 1024
       --max-concurrent-requests 16
       --max-batch-requests 8
+      --max-client-batch-size 64
       --auto-truncate
     restart: unless-stopped
 
