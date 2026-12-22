@@ -4,6 +4,9 @@ import { ListToolsRequestSchema, CallToolRequestSchema } from '@modelcontextprot
 import axios from 'axios';
 
 const API_BASE = process.env.CM_API_BASE || 'http://localhost:3847/api/context';
+// Чтение — 30 с; сохранение — 120 с (длинный текст эмбеддится по частям)
+axios.defaults.timeout = 30000;
+const SAVE_OPTS = { timeout: 120000 };
 
 const server = new Server({ name: 'cm', version: '2.2.1' }, { capabilities: { tools: {} } });
 
@@ -149,7 +152,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         logicalSection: 'shared',
         agent: detectedAgent,
         metadata: { agent: detectedAgent, mode: 'brief' }
-      });
+      }, SAVE_OPTS);
       return { content: [{ type: 'text', text: 'Saved (brief)' }] };
     }
 
@@ -161,7 +164,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         logicalSection: 'shared',
         agent: detectedAgent,
         metadata: { agent: detectedAgent, mode: 'important', topics: argsTopics }
-      });
+      }, SAVE_OPTS);
       return { content: [{ type: 'text', text: 'Saved (important)' }] };
     }
 
@@ -173,7 +176,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         logicalSection: 'shared',
         agent: detectedAgent,
         metadata: { agent: detectedAgent, mode: 'full' }
-      });
+      }, SAVE_OPTS);
       return { content: [{ type: 'text', text: 'Saved (full)' }] };
     }
 
@@ -192,7 +195,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
       
       const results = res.data.results || res.data.items || [];
       if (!results.length) {
-        return { content: [{ type: 'text', text: 'No results' }] };
+        return { content: [{ type: 'text', text: argsAgent ? 'No results' : 'No results for the last 30 days (pass agent to search all time)' }] };
       }
       
       const mode = argsMode || 'im';

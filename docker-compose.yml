@@ -4,7 +4,7 @@ services:
     build: .
     container_name: context-manager
     ports:
-      - "3847:3847"
+      - "127.0.0.1:3847:3847"
     environment:
       - DATABASE_URL=${DATABASE_URL:-postgresql://postgres:postgres@localhost:5432/context_db}
       - QDRANT_HOST=qdrant-new
@@ -64,7 +64,7 @@ services:
       - ${MCP_DIR:-./mcp}:/app:ro
     command: node cm_http_adapter.bundle.js
     ports:
-      - "8770:8770"
+      - "127.0.0.1:8770:8770"
     environment:
       - CM_API_BASE=http://context-manager:3847/api/context
       - CM_MCP_PORT=8770

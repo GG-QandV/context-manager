@@ -13,6 +13,7 @@ import axios from 'axios';
 
 const API_BASE = process.env.CM_API_BASE || 'http://localhost:3847/api/context';
 const PORT = parseInt(process.env.CM_MCP_PORT || '8770', 10);
+axios.defaults.timeout = 30000;
 
 const TOOLS = [
   { name: 'cm_save_br', description: 'Save context (brief: auto-summary 200-300 chars)',
@@ -52,7 +53,7 @@ function makeServer() {
           sessionId: args.session_id || 'default', contextType: 'note',
           content: args.content, logicalSection: 'shared', agent,
           metadata: { agent, mode, topics: args.topics || '' },
-        });
+        }, { timeout: 120000 });
         return { content: [{ type: 'text', text: `Saved (${mode})` }] };
       }
       if (name === 'cm_search') {

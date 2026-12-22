@@ -98,7 +98,8 @@ export interface SemanticSearchResult {
 
 export interface QdrantFilter {
   key: string;
-  match: { value: string };
+  match?: { value: string };
+  range?: { gte: string };
 }
 
 export interface ContextMetadata {

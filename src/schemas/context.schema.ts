@@ -73,6 +73,7 @@ export const SemanticSearchBodySchema = Type.Object({
     logicalSection: Type.Optional(LogicalSectionSchema),
     module: Type.Optional(ModuleSchema),
     projectId: Type.Optional(Type.String()),
+    date_from: Type.Optional(Type.String()),
   })),
   limit: Type.Optional(Type.Number({ minimum: 1, maximum: 100, default: 10 })),
   certaintyThreshold: Type.Optional(Type.Number({ minimum: 0, maximum: 1, default: 0.7 })),

@@ -18,6 +18,7 @@ class QdrantService {
     this.client = new QdrantClient({
       host: config.qdrant.host,
       port: config.qdrant.port,
+      timeout: 10000,
     });
   }
 
@@ -150,6 +151,7 @@ class QdrantService {
     if (filters?.agent) {
       mustFilters.push({ key: 'agent', match: { value: filters.agent } });
     }
+    if (filters?.date_from) mustFilters.push({ key: 'timestamp', range: { gte: filters.date_from } });
 
 
     const results = await this.client.search(this.collectionName, {

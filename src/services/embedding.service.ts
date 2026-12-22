@@ -39,7 +39,7 @@ class HuggingFaceTEIService implements EmbeddingService {
     try {
       const response = await axios.post(`${this.url}/embed`, {
         inputs: text
-      });
+      }, { timeout: 30000 });
       return response.data[0];
     } catch (error: any) {
       throw new Error(`HuggingFace TEI error: ${error.message}`);
@@ -56,7 +56,7 @@ class HuggingFaceTEIService implements EmbeddingService {
     try {
       const response = await axios.post(`${this.url}/embed`, {
         inputs: texts
-      });
+      }, { timeout: 30000 });
       return response.data as number[][];
     } catch (error: any) {
       throw new Error(`HuggingFace TEI batch error: ${error.message}`);
@@ -102,7 +102,8 @@ class OpenAIEmbeddingService implements EmbeddingService {
       headers: {
         'Authorization': `Bearer ${this.apiKey}`,
         'Content-Type': 'application/json',
-      }
+      },
+      timeout: 30000,
     });
 
     return response.data.data[0].embedding;
