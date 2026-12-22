@@ -1,0 +1,30 @@
+# Qdrant для Context Manager. Порты только на 127.0.0.1: API без ключа.
+# Сеть: docker network create orchestrator-network
+# Данные: QDRANT_DATA_DIR (по умолчанию ~/orchestrator/qdrant-new-data).
+name: qdrant
+
+
+services:
+  qdrant-new:
+    container_name: qdrant-new
+    image: qdrant/qdrant:latest
+    ports:
+      - "127.0.0.1:6334:6333"  # HTTP API
+      - "127.0.0.1:6335:6334"  # gRPC
+    volumes:
+      - ${QDRANT_DATA_DIR:-${HOME}/orchestrator/qdrant-new-data}:/qdrant/storage
+    networks:
+      - orchestrator-network
+    deploy:
+      resources:
+        limits:
+          memory: 400M
+        reservations:
+          memory: 200M
+    restart: unless-stopped
+
+networks:
+  orchestrator-network:
+    name: orchestrator-network
+    external: true
+
